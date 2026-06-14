@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>שירי שואה - תצוגת תמונות</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 20px;
+            direction: rtl;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        .poem-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            width: 80%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>שירי שואה של סבתא מלכה</h1>
+        <!-- List of poems -->
+        <script>
+            const container = document.querySelector('.container');
+            const fileExtensions = {
+                2: 'jpg', 3: 'png', 4: 'jpg', 5: 'jpg', 6: 'jpg', 7: 'jpg',
+                8: 'png', 9: 'jpg', 10: 'jpg', 11: 'jpg', 12: 'jpg', 13: 'jpg',
+                14: 'jpg', 15: 'jpg', 16: 'jpg', 17: 'jpg'
+            };
+            for (let i = 2; i <= 17; i++) {
+                const card = document.createElement('div');
+                card.className = 'poem-card';
+                card.id = 'poem-page-' + i;
+                
+                const title = document.createElement('h2');
+                title.innerText = 'דף ' + i;
+                card.appendChild(title);
+                
+                const img = document.createElement('img');
+                img.src = 'pdf_images/page_' + i + '_img_2.' + fileExtensions[i];
+                img.alt = 'שיר בדף ' + i;
+                card.appendChild(img);
+                
+                container.appendChild(card);
+            }
+        </script>
+    </div>
+</body>
+</html>
